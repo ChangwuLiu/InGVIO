@@ -1,0 +1,24 @@
+<launch>
+  <!-- Headless version of ingvio_{mono,stereo}_sf.launch (no RViz) -->
+  <arg name="mode" default="mono"/>
+  <arg name="cfg" default="$(find ingvio_estimator)/../config/sportsfield"/>
+
+  <group if="$(eval mode == 'mono')">
+    <node name="mono_tracker" pkg="feature_tracker" type="mono_tracker" output="log">
+      <param name="config_file" type="string" value="$(arg cfg)/mono_config.yaml"/>
+    </node>
+    <node name="ingvio_estimator" pkg="ingvio_estimator" type="ingvio" output="screen">
+      <param name="config_file" type="string" value="$(arg cfg)/ingvio_mono.yaml"/>
+    </node>
+  </group>
+
+  <group if="$(eval mode == 'stereo')">
+    <node name="stereo_tracker" pkg="feature_tracker" type="stereo_tracker" output="log">
+      <param name="config_file_left" type="string" value="$(arg cfg)/stereo_left_config.yaml"/>
+      <param name="config_file_right" type="string" value="$(arg cfg)/stereo_right_config.yaml"/>
+    </node>
+    <node name="ingvio_estimator" pkg="ingvio_estimator" type="ingvio" output="screen">
+      <param name="config_file" type="string" value="$(arg cfg)/ingvio_stereo.yaml"/>
+    </node>
+  </group>
+</launch>
